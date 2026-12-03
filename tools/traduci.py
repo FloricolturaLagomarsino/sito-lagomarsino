@@ -14,6 +14,8 @@ src = (ROOT / "index.html").read_text(encoding="utf-8")
 # Coppie (italiano, inglese). Applicate dalla più lunga alla più corta.
 T = [
 # ---------- head ----------
+('<option value="" disabled selected>Scegli il negozio…</option>', '<option value="" disabled selected>Choose the shop…</option>'),
+('"Prima scegli il negozio a cui scrivere."', '"First choose the shop you want to write to."'),
 ('"Fiori freschi nel negozio di Albaro: rose, gerbere, tulipani, strelitzie e bacche rosse"', '"Fresh flowers in the Albaro shop: roses, gerberas, tulips, birds of paradise and red berries"'),
 ('"Il negozio di via Albaro 16r con l\'insegna Floricoltura Lagomarsino, le piante verdi ai lati e i ciclamini davanti"', '"The shop at Via Albaro 16r with the Floricoltura Lagomarsino sign, green plants at the sides and cyclamen in front"'),
 ('"Vasi di fiori freschi nel negozio di Albaro, con uno gnomo di Natale"', '"Vases of fresh flowers in the Albaro shop, with a Christmas gnome"'),
@@ -385,7 +387,6 @@ T = [
 ('`Buongiorno, vorrei ${tipo} (${nomeN}).', '`Hello, I would like ${tipo} (${nomeN}).'),
 ('"Il messaggio arriva al numero +"', '"The message will go to +"'),
 ('x.dataset.v.includes("cerimonia")', 'x.dataset.v.includes("ceremony")'),
-('"Buongiorno, vorrei informazioni: "', '"Hello, I would like some information: "'),
 ('waLink(n.whatsapp,"Buongiorno, ")', 'waLink(n.whatsapp,"Hello, ")'),
 ('`Vedi tutte le ${nComp} foto`', '`See all ${nComp} photos`'),
 ('`Vedi altre ${altre} foto`', '`See ${altre} more photos`'),

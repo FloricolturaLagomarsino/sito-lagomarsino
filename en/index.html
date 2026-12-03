@@ -878,6 +878,9 @@ footer a{color:#ffb3cf;overflow-wrap:anywhere}
 footer p{margin:4px 0}
 .legal{margin-top:28px;font-size:13px;opacity:.7}
 
+#orderSend.da-scegliere{opacity:.55}
+#orderStore.manca{outline:3px solid #e53935;outline-offset:2px;animation:scuoti .35s}
+@keyframes scuoti{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 /* WhatsApp fluttuante */
 .fab{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .fab svg{width:30px;height:30px}
@@ -1812,7 +1815,7 @@ function fbBox(){
 /* ---- Ordine WhatsApp ---- */
 function setupOrder(){
   const sel = document.getElementById("orderStore");
-  sel.innerHTML = CONFIG.negozi.map(n=>`<option value="${n.id}">${n.etichetta.charAt(0).toUpperCase()+n.etichetta.slice(1)}</option>`).join("");
+  sel.innerHTML = `<option value="" disabled selected>Choose the shop…</option>` + CONFIG.negozi.map(n=>`<option value="${n.id}">${n.etichetta.charAt(0).toUpperCase()+n.etichetta.slice(1)}</option>`).join("");
   let tipo = "to place an order";
   const chips = document.querySelectorAll("#orderChips .chip");
   chips.forEach(c=>c.addEventListener("click",()=>{
@@ -1824,6 +1827,8 @@ function setupOrder(){
   try { const oggi = new Date(); dataEl.min = `${oggi.getFullYear()}-${String(oggi.getMonth()+1).padStart(2,"0")}-${String(oggi.getDate()).padStart(2,"0")}`; } catch(e) {}
   function update(){
     const n = CONFIG.negozi.find(x=>x.id===sel.value);
+    send.classList.toggle("da-scegliere", !n); sel.classList.remove("manca");
+    if (!n){ send.href = "#ordina"; document.getElementById("orderNumber").textContent = "First choose the shop you want to write to."; return; }
     const nomeN = n.etichetta;
     const quando = dataEl.value ? new Date(dataEl.value+"T12:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}) : "";
     const testo = `Hello, I would like ${tipo} (${nomeN}).`
@@ -1833,15 +1838,15 @@ function setupOrder(){
     send.href = waLink(n.whatsapp, testo);
     document.getElementById("orderNumber").textContent = "The message will go to +" + n.whatsapp.replace(/^39/,"39 ");
   }
+  // senza negozio scelto il pulsante non apre WhatsApp: evidenzia la scelta del negozio
+  send.addEventListener("click", e => { if (!sel.value){ e.preventDefault(); sel.classList.add("manca"); sel.focus(); sel.scrollIntoView({block:"center", behavior:"smooth"}); } });
   sel.addEventListener("change",update); msg.addEventListener("input",update); dataEl.addEventListener("change",update); bigl.addEventListener("input",update);
   const cer = document.querySelector("[data-cerimonia]");
   if (cer) cer.addEventListener("click",()=>{ const c=[...chips].find(x=>x.dataset.v.includes("ceremony")); if(c) c.click(); });
   update();
-  const general = waLink(CONFIG.whatsapp, "Hello, I would like some information: ");
+  // il pulsante in alto e quello fluttuante portano al modulo, dove si sceglie il negozio
   const buono = document.querySelector("[data-buono]");
   if (buono) buono.href = waLink(CONFIG.whatsapp, "Hello, I would like a gift voucher for ");
-  document.getElementById("fab").href = general;
-  document.querySelector("[data-wa]").href = general;
 }
 
 /* ---- Footer ---- */
