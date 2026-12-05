@@ -1481,12 +1481,19 @@ const CONFIG = {
   speciali: [
     { data: "12-08", negozi: ["nervi","recco-chiosco","recco"], orari: ["08:30-12:30","15:30-19:30"], nota: "Immacolata" },
     { data: "12-08", negozi: ["azienda"], orari: ["09:30-12:00"], nota: "Immacolata, orario festivo" },
-    { data: "12-26", negozi: ["azienda","nervi","recco-chiosco","recco"], orari: [], nota: "Santo Stefano" },
+    { data: "12-26", negozi: ["azienda","nervi","recco-chiosco","recco","albaro"], orari: [], nota: "Santo Stefano" },
     { data: "01-01", negozi: ["azienda","nervi","recco-chiosco","recco"], orari: [], nota: "Capodanno" },
     { data: "01-06", negozi: ["azienda","nervi","recco-chiosco","recco"], orari: [], nota: "Epifania" },
-    { data: "12-24", negozi: ["nervi","recco-chiosco","recco"], orari: ["08:30-19:30"], nota: "orario continuato" },
-    { data: "12-25", negozi: ["nervi","recco-chiosco","recco"], orari: ["08:30-12:30"], nota: "Natale, solo mattina" },
-    { data: "12-25", negozi: ["azienda"], orari: [], nota: "Natale" }
+    { data: "12-24", negozi: ["nervi","recco-chiosco","recco","albaro"], orari: ["08:30-19:30"], nota: "orario continuato" },
+    { data: "12-25", negozi: ["nervi","recco-chiosco","recco","albaro"], orari: ["08:30-12:30"], nota: "Natale, solo mattina" },
+    { data: "12-25", negozi: ["azienda"], orari: [], nota: "Natale" },
+    { data: "12-18", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "orario continuato" },
+    { data: "12-19", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "orario continuato" },
+    { data: "12-20", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "orario continuato" },
+    { data: "12-21", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "orario continuato" },
+    { data: "12-22", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "orario continuato" },
+    { data: "12-23", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "orario continuato" },
+    { data: "12-27", negozi: ["albaro"], orari: [], nota: "giorno di riposo" }
   ],
 
   negozi: [
@@ -1550,7 +1557,7 @@ const CONFIG = {
       tipo: "Negozio · Nuova apertura",
       nome: "Albaro",
       etichetta: "negozio di Albaro",
-      descrizione: "Il nostro nuovo negozio, in fase di apertura: un'ampia scelta di piante da interno e da esterno, composizioni floreali e consegne a domicilio. All'aperto c'è un piccolo spazio con una bella esposizione di piante.",   // ← descrizione breve, modificabile
+      descrizione: "Il nostro nuovo negozio: un'ampia scelta di piante da interno e da esterno, composizioni floreali e consegne a domicilio. All'aperto c'è un piccolo spazio con una bella esposizione di piante.",   // ← descrizione breve, modificabile
       indirizzo: "Via Albaro 16r, Genova",
       telefoni: ["353 4981611"],          // ← telefono da inserire
       whatsapp: "393534981611",
@@ -1566,8 +1573,16 @@ const CONFIG = {
         ["media/albaro-fiori-freschi-3.jpg", "Vasi di fiori freschi nel negozio di Albaro, con uno gnomo di Natale"],
         ["media/albaro-interno.jpg", "L'interno del negozio di Albaro, con mazzi di fiori secchi appesi al soffitto e vasi sugli scaffali"]
       ],
-      orari: null,           // ← null = "orari in arrivo"
-      inApertura: true,      // ← togliere quando apre e mettere gli orari
+      // Orari di dicembre 2026 (tutti i giorni)
+      orari: [
+        ["08:30-12:30","15:30-19:30"],
+        ["08:30-12:30","15:30-19:30"],
+        ["08:30-12:30","15:30-19:30"],
+        ["08:30-12:30","15:30-19:30"],
+        ["08:30-12:30","15:30-19:30"],
+        ["08:30-12:30","15:30-19:30"],
+        ["08:30-12:30","15:30-19:30"]
+      ]
     },
     {
       id: "recco-chiosco",
@@ -1667,7 +1682,10 @@ function statoManuale(n){
   if (prossima) return { cls:"closed", txt:`Chiuso · apre alle ${minToStr(prossima[0])}` };
   if (!n.orari) return { cls:"closed", txt:"Chiuso ora" };
   for (let i=1;i<=7;i++){
-    const g=(t.giorno+i)%7, f=n.orari[g];
+    // tiene conto anche dei giorni speciali e delle chiusure dei prossimi giorni
+    const d = new Date(t.data+"T12:00:00Z"); d.setUTCDate(d.getUTCDate()+i);
+    const ds = d.toISOString().slice(0,10), spg = specialeOggi(n.id, ds);
+    const g=(t.giorno+i)%7, f = chiusuraOggi(n.id, ds) ? [] : (spg && spg.orari ? spg.orari : n.orari[g]);
     if (f.length) return { cls:"closed", txt:`Chiuso · apre ${i===1?"domani":GIORNI[g].toLowerCase()} alle ${f[0].split("-")[0]}` };
   }
   return { cls:"closed", txt:"Chiuso" };
@@ -2120,7 +2138,7 @@ compToggle.addEventListener("click", ()=>{
       foto:[["alberi-frutto","Alberi da frutto pronti da piantare al Vivaio","Alberi da frutto"],["fragola","Piantina di fragola in vaso con frutti rossi","Fragole"],["vivaio-arcobaleno","Le serre del Vivaio sopra il mare di Nervi","Il Vivaio"]]}
   };
   // Avvisi con orari speciali per ciascuna festa (lascia "" per nasconderli)
-  const AVVISI = { natale:"Orari delle feste · 8 dicembre: i negozi sono aperti dalle 8:30 alle 12:30 e dalle 15:30 alle 19:30. 24 dicembre: i negozi fanno orario continuato dalle 8:30 alle 19:30. 25 dicembre: i negozi sono aperti dalle 8:30 alle 12:30. Il Vivaio l'8 dicembre è aperto dalle 9:30 alle 12:00, il 24 segue l'orario normale ed è chiuso il giorno di Natale. Il 26 dicembre (Santo Stefano), il 1° gennaio e il 6 gennaio (Epifania) Vivaio e negozi sono chiusi.", valentino:"", donna:"", pasqua:"", mamma:"", estate:"", halloween:"", ognissanti:"", frutto:"" };
+  const AVVISI = { natale:"Orari delle feste · 8 dicembre: i negozi sono aperti dalle 8:30 alle 12:30 e dalle 15:30 alle 19:30. 24 dicembre: i negozi fanno orario continuato dalle 8:30 alle 19:30. 25 dicembre: i negozi sono aperti dalle 8:30 alle 12:30. Il Vivaio l'8 dicembre è aperto dalle 9:30 alle 12:00, il 24 segue l'orario normale ed è chiuso il giorno di Natale. Il 26 dicembre (Santo Stefano), il 1° gennaio e il 6 gennaio (Epifania) Vivaio e negozi sono chiusi. Il negozio di Albaro fa orario continuato dalle 8:30 alle 19:30 anche dal 18 al 23 dicembre ed è chiuso anche il 27.", valentino:"", donna:"", pasqua:"", mamma:"", estate:"", halloween:"", ognissanti:"", frutto:"" };
   const nav=document.getElementById("menuPanel"), link=document.createElement("a");
   if (T === "natale"){
     if (AVVISI.natale){ const a=document.getElementById("avvisoFeste"); a.textContent=AVVISI.natale; a.hidden=false; }

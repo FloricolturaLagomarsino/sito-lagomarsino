@@ -14,6 +14,7 @@ src = (ROOT / "index.html").read_text(encoding="utf-8")
 # Coppie (italiano, inglese). Applicate dalla più lunga alla più corta.
 T = [
 # ---------- head ----------
+('nota: "giorno di riposo"', 'nota: "day off"'),
 ('<option value="" disabled selected>Scegli il negozio…</option>', '<option value="" disabled selected>Choose the shop…</option>'),
 ('"Prima scegli il negozio a cui scrivere."', '"First choose the shop you want to write to."'),
 ('"Fiori freschi nel negozio di Albaro: rose, gerbere, tulipani, strelitzie e bacche rosse"', '"Fresh flowers in the Albaro shop: roses, gerberas, tulips, birds of paradise and red berries"'),
@@ -329,10 +330,10 @@ T = [
  '"Between Quinto and Nervi, with a wide choice of indoor and outdoor plants, flower arrangements and home delivery."'),
 ('"Interno del negozio di via Oberdan con stelle di Natale e piante verdi"', '"Inside the Via Oberdan shop with poinsettias and green plants"'),
 ('piede: "Punto vendita Genova Albaro"', 'piede: "Genoa Albaro shop"'),
-('tipo: "Negozio · Nuova apertura"', 'tipo: "Shop · Opening soon"'),
+('tipo: "Negozio · Nuova apertura"', 'tipo: "Shop · Newly opened"'),
 ('etichetta: "negozio di Albaro"', 'etichetta: "Albaro shop"'),
-('"Il nostro nuovo negozio, in fase di apertura: un\'ampia scelta di piante da interno e da esterno, composizioni floreali e consegne a domicilio. All\'aperto c\'è un piccolo spazio con una bella esposizione di piante."',
- '"Our new shop, opening soon: a wide choice of indoor and outdoor plants, flower arrangements and home delivery. Outside there is a small area with a lovely plant display."'),
+('"Il nostro nuovo negozio: un\'ampia scelta di piante da interno e da esterno, composizioni floreali e consegne a domicilio. All\'aperto c\'è un piccolo spazio con una bella esposizione di piante."',
+ '"Our new shop: a wide choice of indoor and outdoor plants, flower arrangements and home delivery. Outside there is a small area with a lovely plant display."'),
 ('piede: "Chiosco di Recco"', 'piede: "Recco kiosk"'),
 ('tipo: "Chiosco"', 'tipo: "Kiosk"'),
 ('etichetta: "chiosco di Recco in via XX Settembre"', 'etichetta: "Recco kiosk in Via XX Settembre"'),
@@ -487,7 +488,8 @@ AVVISO_IT = re.search(r'natale:"(Orari delle feste[^"]*)"', src)
 AVVISO_EN = ("Holiday opening hours · 8 December: the shops are open 8:30–12:30 and 15:30–19:30. "
              "24 December: the shops are open all day, 8:30–19:30. 25 December: the shops are open 8:30–12:30. "
              "The Nursery is open 9:30–12:00 on 8 December, keeps its normal hours on the 24th and is closed on Christmas Day. "
-             "On 26 December (St Stephen's Day), 1 January and 6 January (Epiphany) the Nursery and the shops are closed.")
+             "On 26 December (St Stephen's Day), 1 January and 6 January (Epiphany) the Nursery and the shops are closed. "
+             "The Albaro shop is also open all day, 8:30–19:30, from 18 to 23 December, and is also closed on the 27th.")
 
 # Parte da non toccare: dati strutturati JSON-LD (restano in italiano)
 ld = re.search(r'<script type="application/ld\+json">.*?</script>', src, re.S)
