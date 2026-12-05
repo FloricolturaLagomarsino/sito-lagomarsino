@@ -56,8 +56,8 @@ T = [
 # ---------- hero ----------
 ('Fiori e piante coltivati <em>sulle alture di Nervi</em><span class="sr-only"> · Floricoltura Lagomarsino, Vivaio e fiorai a Genova e Recco</span>',
  'Flowers and plants grown <em>on the hills above Nervi</em><span class="sr-only"> · Floricoltura Lagomarsino, plant nursery and florists in Genoa and Recco</span>'),
-('Da tre generazioni coltiviamo piante fiorite in vaso nelle nostre serre, sulle alture di Genova Nervi: dalle nostre serre si vede il mare. Ci trovi al Vivaio e nei negozi di Nervi, Albaro e Recco.',
- 'For three generations we have grown flowering potted plants in our greenhouses on the hills of Genoa Nervi: from our greenhouses you can see the sea. Visit us at the Nursery and at our shops in Nervi, Albaro and Recco.'),
+('Da tre generazioni coltiviamo piante fiorite in vaso sulle alture di Genova Nervi: dalle nostre serre si vede il mare. Ci trovi al Vivaio e nei negozi di Nervi, Albaro e Recco.',
+ 'For three generations we have grown flowering potted plants on the hills of Genoa Nervi: from our greenhouses you can see the sea. Visit us at the Nursery and at our shops in Nervi, Albaro and Recco.'),
 ('Ordina su WhatsApp', 'Order on WhatsApp'),
 ('>Negozi e orari<', '>Shops and hours<'),
 # ---------- Natale ----------
