@@ -18,7 +18,7 @@ ZONE = [
         "h1": "Fiorista e vivaio a Genova Nervi",
         "kicker": "Genova Nervi",
         "meta": "Fiorista a Genova Nervi in via Oberdan e Vivaio in via dei Floricoltori: piante coltivate da noi, fiori freschi, composizioni floreali e consegne a domicilio. Orari, telefono e WhatsApp.",
-        "intro": "A Nervi trovi il nostro Vivaio, dove da tre generazioni coltiviamo le piante nelle serre a picco sul mare, e il negozio di via Oberdan, tra Quinto e Nervi, con un piccolo giardino esterno pieno di piante e fiori. Piante da interno e da esterno, fiori freschi e finti, accessori e cestini, mazzi e composizioni floreali, consegne a domicilio.",
+        "intro": "A Nervi trovi il nostro Vivaio, sulle alture di Sant'Ilario, dove da tre generazioni coltiviamo le piante nelle nostre serre (e da cui si vede il mare), e il negozio di via Oberdan, tra Quinto e Nervi, che grazie allo spazio esterno ha un vasto assortimento di piante e fiori. Piante da interno e da esterno, fiori freschi e finti, accessori e cestini, mazzi e composizioni floreali, consegne a domicilio.",
     },
     {
         "slug": "fiorista-albaro",
