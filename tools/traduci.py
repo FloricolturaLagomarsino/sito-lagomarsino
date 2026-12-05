@@ -14,6 +14,7 @@ src = (ROOT / "index.html").read_text(encoding="utf-8")
 # Coppie (italiano, inglese). Applicate dalla più lunga alla più corta.
 T = [
 # ---------- head ----------
+('<p class="legal zone-link">I nostri fioristi: <a href="fiorista-nervi/">Fiorista e vivaio a Genova Nervi</a> · <a href="fiorista-albaro/">Fiorista a Genova Albaro</a> · <a href="fiorista-recco/">Fiorista a Recco</a></p>', '<p class="legal zone-link">Our florists (in Italian): <a href="../fiorista-nervi/">Genoa Nervi</a> · <a href="../fiorista-albaro/">Genoa Albaro</a> · <a href="../fiorista-recco/">Recco</a></p>'),
 ('nota: "giorno di riposo"', 'nota: "day off"'),
 ('<option value="" disabled selected>Scegli il negozio…</option>', '<option value="" disabled selected>Choose the shop…</option>'),
 ('"Prima scegli il negozio a cui scrivere."', '"First choose the shop you want to write to."'),
