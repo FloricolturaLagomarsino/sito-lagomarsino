@@ -1481,7 +1481,7 @@ const CONFIG = {
   // ORARI SPECIALI DELLE FESTE: valgono ogni anno ("MM-GG") o in una data precisa ("AAAA-MM-GG").
   // orari: [] = chiuso; orari: null = aperto con la nota indicata (orari non noti)
   speciali: [
-    { data: "12-08", negozi: ["nervi","recco-chiosco","recco"], orari: ["08:30-12:30","15:30-19:30"], nota: "Immacolata" },
+    { data: "12-08", negozi: ["nervi","recco-chiosco","recco","albaro"], orari: ["08:30-12:30","15:30-19:30"], nota: "Immacolata" },
     { data: "12-08", negozi: ["azienda"], orari: ["09:30-12:00"], nota: "Immacolata, orario festivo" },
     { data: "12-26", negozi: ["azienda","nervi","recco-chiosco","recco","albaro"], orari: [], nota: "Santo Stefano" },
     { data: "01-01", negozi: ["azienda","nervi","recco-chiosco","recco","albaro"], orari: [], nota: "Capodanno" },
@@ -1489,13 +1489,21 @@ const CONFIG = {
     { data: "12-24", negozi: ["nervi","recco-chiosco","recco","albaro"], orari: ["08:30-19:30"], nota: "orario continuato" },
     { data: "12-25", negozi: ["nervi","recco-chiosco","recco","albaro"], orari: ["08:30-12:30"], nota: "Natale, solo mattina" },
     { data: "12-25", negozi: ["azienda"], orari: [], nota: "Natale" },
-    { data: "12-18", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "orario continuato" },
-    { data: "12-19", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "orario continuato" },
-    { data: "12-20", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "orario continuato" },
-    { data: "12-21", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "orario continuato" },
-    { data: "12-22", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "orario continuato" },
-    { data: "12-23", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "orario continuato" },
-    { data: "12-27", negozi: ["albaro"], orari: [], nota: "giorno di riposo" }
+    { data: "2026-12-06", negozi: ["albaro"], orari: ["08:30-12:30","15:30-19:30"], nota: "orario di dicembre" },
+    { data: "2026-12-09", negozi: ["albaro"], orari: ["08:30-12:30","15:30-19:30"], nota: "orario di dicembre" },
+    { data: "2026-12-10", negozi: ["albaro"], orari: ["08:30-12:30","15:30-19:30"], nota: "orario di dicembre" },
+    { data: "2026-12-13", negozi: ["albaro"], orari: ["08:30-12:30","15:30-19:30"], nota: "orario di dicembre" },
+    { data: "2026-12-16", negozi: ["albaro"], orari: ["08:30-12:30","15:30-19:30"], nota: "orario di dicembre" },
+    { data: "2026-12-17", negozi: ["albaro"], orari: ["08:30-12:30","15:30-19:30"], nota: "orario di dicembre" },
+    { data: "2026-12-30", negozi: ["albaro"], orari: ["08:30-12:30","15:30-19:30"], nota: "orario di dicembre" },
+    { data: "2026-12-31", negozi: ["albaro"], orari: ["08:30-12:30","15:30-19:30"], nota: "orario di dicembre" },
+    { data: "2026-12-18", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "orario continuato" },
+    { data: "2026-12-19", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "orario continuato" },
+    { data: "2026-12-20", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "orario continuato" },
+    { data: "2026-12-21", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "orario continuato" },
+    { data: "2026-12-22", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "orario continuato" },
+    { data: "2026-12-23", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "orario continuato" },
+    { data: "2026-12-27", negozi: ["albaro"], orari: [], nota: "giorno di riposo" }
   ],
 
   negozi: [
@@ -1575,13 +1583,13 @@ const CONFIG = {
         ["media/albaro-fiori-freschi-3.jpg", "Vasi di fiori freschi nel negozio di Albaro, con uno gnomo di Natale"],
         ["media/albaro-interno.jpg", "L'interno del negozio di Albaro, con mazzi di fiori secchi appesi al soffitto e vasi sugli scaffali"]
       ],
-      // Orari di dicembre 2026 (tutti i giorni)
+      // Orario normale (a dicembre 2026 aperto tutti i giorni anche il pomeriggio: vedi "speciali")
       orari: [
+        ["08:30-12:30"],
         ["08:30-12:30","15:30-19:30"],
         ["08:30-12:30","15:30-19:30"],
-        ["08:30-12:30","15:30-19:30"],
-        ["08:30-12:30","15:30-19:30"],
-        ["08:30-12:30","15:30-19:30"],
+        ["08:30-12:30"],
+        ["08:30-12:30"],
         ["08:30-12:30","15:30-19:30"],
         ["08:30-12:30","15:30-19:30"]
       ]
@@ -2140,7 +2148,7 @@ compToggle.addEventListener("click", ()=>{
       foto:[["alberi-frutto","Alberi da frutto pronti da piantare al Vivaio","Alberi da frutto"],["fragola","Piantina di fragola in vaso con frutti rossi","Fragole"],["vivaio-arcobaleno","Le serre del Vivaio sopra il mare di Nervi","Il Vivaio"]]}
   };
   // Avvisi con orari speciali per ciascuna festa (lascia "" per nasconderli)
-  const AVVISI = { natale:"Orari delle feste · 8 dicembre: i negozi sono aperti dalle 8:30 alle 12:30 e dalle 15:30 alle 19:30. 24 dicembre: i negozi fanno orario continuato dalle 8:30 alle 19:30. 25 dicembre: i negozi sono aperti dalle 8:30 alle 12:30. Il Vivaio l'8 dicembre è aperto dalle 9:30 alle 12:00, il 24 segue l'orario normale ed è chiuso il giorno di Natale. Il 26 dicembre (Santo Stefano), il 1° gennaio e il 6 gennaio (Epifania) Vivaio e negozi sono chiusi. Il negozio di Albaro fa orario continuato dalle 8:30 alle 19:30 anche dal 18 al 23 dicembre ed è chiuso anche il 27.", valentino:"", donna:"", pasqua:"", mamma:"", estate:"", halloween:"", ognissanti:"", frutto:"" };
+  const AVVISI = { natale:"Orari delle feste · 8 dicembre: i negozi sono aperti dalle 8:30 alle 12:30 e dalle 15:30 alle 19:30. 24 dicembre: i negozi fanno orario continuato dalle 8:30 alle 19:30. 25 dicembre: i negozi sono aperti dalle 8:30 alle 12:30. Il Vivaio l'8 dicembre è aperto dalle 9:30 alle 12:00, il 24 segue l'orario normale ed è chiuso il giorno di Natale. Il 26 dicembre (Santo Stefano), il 1° gennaio e il 6 gennaio (Epifania) Vivaio e negozi sono chiusi. Il negozio di Albaro a dicembre è aperto tutti i giorni anche il pomeriggio (15:30–19:30), fa orario continuato dalle 8:30 alle 19:30 anche dal 18 al 23 dicembre ed è chiuso anche il 27.", valentino:"", donna:"", pasqua:"", mamma:"", estate:"", halloween:"", ognissanti:"", frutto:"" };
   const nav=document.getElementById("menuPanel"), link=document.createElement("a");
   if (T === "natale"){
     if (AVVISI.natale){ const a=document.getElementById("avvisoFeste"); a.textContent=AVVISI.natale; a.hidden=false; }

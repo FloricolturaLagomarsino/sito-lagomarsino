@@ -1482,7 +1482,7 @@ const CONFIG = {
   // ORARI SPECIALI DELLE FESTE: valgono ogni anno ("MM-GG") o in una data precisa ("AAAA-MM-GG").
   // orari: [] = chiuso; orari: null = aperto con la nota indicata (orari non noti)
   speciali: [
-    { data: "12-08", negozi: ["nervi","recco-chiosco","recco"], orari: ["08:30-12:30","15:30-19:30"], nota: "Immaculate Conception" },
+    { data: "12-08", negozi: ["nervi","recco-chiosco","recco","albaro"], orari: ["08:30-12:30","15:30-19:30"], nota: "Immaculate Conception" },
     { data: "12-08", negozi: ["azienda"], orari: ["09:30-12:00"], nota: "Immaculate Conception, holiday hours" },
     { data: "12-26", negozi: ["azienda","nervi","recco-chiosco","recco","albaro"], orari: [], nota: "St Stephen's Day" },
     { data: "01-01", negozi: ["azienda","nervi","recco-chiosco","recco","albaro"], orari: [], nota: "New Year's Day" },
@@ -1490,13 +1490,21 @@ const CONFIG = {
     { data: "12-24", negozi: ["nervi","recco-chiosco","recco","albaro"], orari: ["08:30-19:30"], nota: "open all day" },
     { data: "12-25", negozi: ["nervi","recco-chiosco","recco","albaro"], orari: ["08:30-12:30"], nota: "Christmas, morning only" },
     { data: "12-25", negozi: ["azienda"], orari: [], nota: "Christmas" },
-    { data: "12-18", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "open all day" },
-    { data: "12-19", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "open all day" },
-    { data: "12-20", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "open all day" },
-    { data: "12-21", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "open all day" },
-    { data: "12-22", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "open all day" },
-    { data: "12-23", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "open all day" },
-    { data: "12-27", negozi: ["albaro"], orari: [], nota: "day off" }
+    { data: "2026-12-06", negozi: ["albaro"], orari: ["08:30-12:30","15:30-19:30"], nota: "December hours" },
+    { data: "2026-12-09", negozi: ["albaro"], orari: ["08:30-12:30","15:30-19:30"], nota: "December hours" },
+    { data: "2026-12-10", negozi: ["albaro"], orari: ["08:30-12:30","15:30-19:30"], nota: "December hours" },
+    { data: "2026-12-13", negozi: ["albaro"], orari: ["08:30-12:30","15:30-19:30"], nota: "December hours" },
+    { data: "2026-12-16", negozi: ["albaro"], orari: ["08:30-12:30","15:30-19:30"], nota: "December hours" },
+    { data: "2026-12-17", negozi: ["albaro"], orari: ["08:30-12:30","15:30-19:30"], nota: "December hours" },
+    { data: "2026-12-30", negozi: ["albaro"], orari: ["08:30-12:30","15:30-19:30"], nota: "December hours" },
+    { data: "2026-12-31", negozi: ["albaro"], orari: ["08:30-12:30","15:30-19:30"], nota: "December hours" },
+    { data: "2026-12-18", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "open all day" },
+    { data: "2026-12-19", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "open all day" },
+    { data: "2026-12-20", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "open all day" },
+    { data: "2026-12-21", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "open all day" },
+    { data: "2026-12-22", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "open all day" },
+    { data: "2026-12-23", negozi: ["albaro"], orari: ["08:30-19:30"], nota: "open all day" },
+    { data: "2026-12-27", negozi: ["albaro"], orari: [], nota: "day off" }
   ],
 
   negozi: [
@@ -1576,13 +1584,13 @@ const CONFIG = {
         ["../media/albaro-fiori-freschi-3.jpg", "Vases of fresh flowers in the Albaro shop, with a Christmas gnome"],
         ["../media/albaro-interno.jpg", "Inside the Albaro shop, with bunches of dried flowers hanging from the ceiling and vases on the shelves"]
       ],
-      // Orari di dicembre 2026 (tutti i giorni)
+      // Orario normale (a dicembre 2026 aperto tutti i giorni anche il pomeriggio: vedi "speciali")
       orari: [
+        ["08:30-12:30"],
         ["08:30-12:30","15:30-19:30"],
         ["08:30-12:30","15:30-19:30"],
-        ["08:30-12:30","15:30-19:30"],
-        ["08:30-12:30","15:30-19:30"],
-        ["08:30-12:30","15:30-19:30"],
+        ["08:30-12:30"],
+        ["08:30-12:30"],
         ["08:30-12:30","15:30-19:30"],
         ["08:30-12:30","15:30-19:30"]
       ]
@@ -2141,7 +2149,7 @@ compToggle.addEventListener("click", ()=>{
       foto:[["alberi-frutto","Fruit trees ready to plant at the Nursery","Fruit trees"],["fragola","Potted strawberry plant with red fruit","Strawberries"],["vivaio-arcobaleno","The Nursery greenhouses above the sea at Nervi","The Nursery"]]}
   };
   // Avvisi con orari speciali per ciascuna festa (lascia "" per nasconderli)
-  const AVVISI = { natale:"Holiday opening hours · 8 December: the shops are open 8:30–12:30 and 15:30–19:30. 24 December: the shops are open all day, 8:30–19:30. 25 December: the shops are open 8:30–12:30. The Nursery is open 9:30–12:00 on 8 December, keeps its normal hours on the 24th and is closed on Christmas Day. On 26 December (St Stephen's Day), 1 January and 6 January (Epiphany) the Nursery and the shops are closed. The Albaro shop is also open all day, 8:30–19:30, from 18 to 23 December, and is also closed on the 27th.", valentino:"", donna:"", pasqua:"", mamma:"", estate:"", halloween:"", ognissanti:"", frutto:"" };
+  const AVVISI = { natale:"Holiday opening hours · 8 December: the shops are open 8:30–12:30 and 15:30–19:30. 24 December: the shops are open all day, 8:30–19:30. 25 December: the shops are open 8:30–12:30. The Nursery is open 9:30–12:00 on 8 December, keeps its normal hours on the 24th and is closed on Christmas Day. On 26 December (St Stephen's Day), 1 January and 6 January (Epiphany) the Nursery and the shops are closed. In December the Albaro shop is open every afternoon too (15:30–19:30), is open all day, 8:30–19:30, from 18 to 23 December, and is also closed on the 27th.", valentino:"", donna:"", pasqua:"", mamma:"", estate:"", halloween:"", ognissanti:"", frutto:"" };
   const nav=document.getElementById("menuPanel"), link=document.createElement("a");
   if (T === "natale"){
     if (AVVISI.natale){ const a=document.getElementById("avvisoFeste"); a.textContent=AVVISI.natale; a.hidden=false; }

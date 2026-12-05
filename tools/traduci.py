@@ -15,6 +15,7 @@ src = (ROOT / "index.html").read_text(encoding="utf-8")
 T = [
 # ---------- head ----------
 ('<p class="legal zone-link">I nostri fioristi: <a href="fiorista-nervi/">Fiorista e vivaio a Genova Nervi</a> · <a href="fiorista-albaro/">Fiorista a Genova Albaro</a> · <a href="fiorista-recco/">Fiorista a Recco</a></p>', '<p class="legal zone-link">Our florists (in Italian): <a href="../fiorista-nervi/">Genoa Nervi</a> · <a href="../fiorista-albaro/">Genoa Albaro</a> · <a href="../fiorista-recco/">Recco</a></p>'),
+('nota: "orario di dicembre"', 'nota: "December hours"'),
 ('nota: "giorno di riposo"', 'nota: "day off"'),
 ('<option value="" disabled selected>Scegli il negozio…</option>', '<option value="" disabled selected>Choose the shop…</option>'),
 ('"Prima scegli il negozio a cui scrivere."', '"First choose the shop you want to write to."'),
@@ -490,7 +491,7 @@ AVVISO_EN = ("Holiday opening hours · 8 December: the shops are open 8:30–12:
              "24 December: the shops are open all day, 8:30–19:30. 25 December: the shops are open 8:30–12:30. "
              "The Nursery is open 9:30–12:00 on 8 December, keeps its normal hours on the 24th and is closed on Christmas Day. "
              "On 26 December (St Stephen's Day), 1 January and 6 January (Epiphany) the Nursery and the shops are closed. "
-             "The Albaro shop is also open all day, 8:30–19:30, from 18 to 23 December, and is also closed on the 27th.")
+             "In December the Albaro shop is open every afternoon too (15:30–19:30), is open all day, 8:30–19:30, from 18 to 23 December, and is also closed on the 27th.")
 
 # Parte da non toccare: dati strutturati JSON-LD (restano in italiano)
 ld = re.search(r'<script type="application/ld\+json">.*?</script>', src, re.S)
