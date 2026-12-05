@@ -18,7 +18,7 @@ ZONE = [
         "h1": "Fiorista e vivaio a Genova Nervi",
         "kicker": "Genova Nervi",
         "meta": "Fiorista a Genova Nervi in via Oberdan e Vivaio in via dei Floricoltori: piante coltivate da noi, fiori freschi, composizioni floreali e consegne a domicilio. Orari, telefono e WhatsApp.",
-        "intro": "A Nervi trovi il nostro Vivaio, dove da tre generazioni coltiviamo le piante nelle serre a picco sul mare, e il negozio di via Oberdan nel centro di Nervi. Piante da interno e da esterno, fiori freschi, mazzi e composizioni floreali, consegne a domicilio.",
+        "intro": "A Nervi trovi il nostro Vivaio, dove da tre generazioni coltiviamo le piante nelle serre a picco sul mare, e il negozio di via Oberdan, tra Quinto e Nervi, con un piccolo giardino esterno pieno di piante e fiori. Piante da interno e da esterno, fiori freschi e finti, accessori e cestini, mazzi e composizioni floreali, consegne a domicilio.",
     },
     {
         "slug": "fiorista-albaro",
@@ -27,7 +27,7 @@ ZONE = [
         "h1": "Fiorista a Genova Albaro",
         "kicker": "Genova Albaro · via Albaro 16r",
         "meta": "Fiorista a Genova Albaro in via Albaro 16r: fiori freschi, piante del nostro Vivaio di Nervi, composizioni floreali e consegne a domicilio. Orari, telefono e WhatsApp.",
-        "intro": "Il nostro negozio in via Albaro 16r: fiori freschi, piante da interno e da esterno coltivate nel nostro Vivaio di Nervi, mazzi e composizioni floreali per ogni occasione, consegne a domicilio a Genova.",
+        "intro": "La nostra nuova apertura in via Albaro 16r: un negozio molto grande, con lo spazio esterno sul retro pieno di piante da appartamento e da esterno, molte coltivate nel nostro Vivaio di Nervi. La specialità di Albaro sono le composizioni, i mazzi e i fiori per cerimonie, con consegna rapida a domicilio a Genova.",
     },
     {
         "slug": "fiorista-recco",
