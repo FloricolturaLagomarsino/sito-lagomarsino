@@ -14,6 +14,7 @@ src = (ROOT / "index.html").read_text(encoding="utf-8")
 # Coppie (italiano, inglese). Applicate dalla più lunga alla più corta.
 T = [
 # ---------- head ----------
+('"Il negozio di via Albaro 16r con l\'insegna Floricoltura Lagomarsino, alberelli, ciclamini e piante davanti alla vetrina"', '"The shop at Via Albaro 16r with the Floricoltura Lagomarsino sign, small trees, cyclamen and plants in front of the window"'),
 ('<p class="legal zone-link">I nostri fioristi: <a href="fiorista-nervi/">Fiorista e vivaio a Genova Nervi</a> · <a href="fiorista-albaro/">Fiorista a Genova Albaro</a> · <a href="fiorista-recco/">Fiorista a Recco</a></p>', '<p class="legal zone-link">Our florists (in Italian): <a href="../fiorista-nervi/">Genoa Nervi</a> · <a href="../fiorista-albaro/">Genoa Albaro</a> · <a href="../fiorista-recco/">Recco</a></p>'),
 ('nota: "orario di dicembre"', 'nota: "December hours"'),
 ('nota: "giorno di riposo"', 'nota: "day off"'),
