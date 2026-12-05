@@ -32,8 +32,8 @@ T = [
 ('<html lang="it">', '<html lang="en">'),
 ('<title>Floricoltura Lagomarsino · Vivaio e fiorai a Genova Nervi, Albaro e Recco</title>',
  '<title>Floricoltura Lagomarsino · Plant nursery and florists in Genoa Nervi, Albaro and Recco</title>'),
-('content="Vivaio di piante e fiori a Genova Nervi: tre generazioni a picco sul mare. Fiorai a Nervi, Albaro e Recco: piante da interno e da esterno, composizioni floreali, consegne a domicilio da Camogli a Genova."',
- 'content="Plant and flower nursery in Genoa Nervi: three generations above the sea. Florists in Nervi, Albaro and Recco: indoor and outdoor plants, flower arrangements, home delivery from Camogli to Genoa."'),
+('content="Vivaio di piante e fiori a Genova Nervi da tre generazioni: dalle nostre serre si vede il mare. Fiorai a Nervi, Albaro e Recco: piante da interno e da esterno, composizioni floreali, consegne a domicilio da Camogli a Genova."',
+ 'content="Plant and flower nursery in Genoa Nervi for three generations: from our greenhouses you can see the sea. Florists in Nervi, Albaro and Recco: indoor and outdoor plants, flower arrangements, home delivery from Camogli to Genoa."'),
 ('<link rel="canonical" href="https://floricolturalagomarsino.it/">', '<link rel="canonical" href="https://floricolturalagomarsino.it/en/">'),
 ('<meta property="og:locale" content="it_IT">', '<meta property="og:locale" content="en_GB">\n<meta property="og:locale:alternate" content="it_IT">'),
 ('content="Floricoltura Lagomarsino · Vivaio e fiorai a Genova"', 'content="Floricoltura Lagomarsino · Plant nursery and florists in Genoa"'),
@@ -56,8 +56,8 @@ T = [
 # ---------- hero ----------
 ('Fiori e piante coltivati <em>sulle alture di Nervi</em><span class="sr-only"> · Floricoltura Lagomarsino, Vivaio e fiorai a Genova e Recco</span>',
  'Flowers and plants grown <em>on the hills above Nervi</em><span class="sr-only"> · Floricoltura Lagomarsino, plant nursery and florists in Genoa and Recco</span>'),
-('Da tre generazioni coltiviamo piante fiorite in vaso nelle nostre serre a picco sul mare. Ci trovi al Vivaio e nei negozi di Nervi, Albaro e Recco.',
- 'For three generations we have grown flowering potted plants in our greenhouses overlooking the sea. Visit us at the Nursery and at our shops in Nervi, Albaro and Recco.'),
+('Da tre generazioni coltiviamo piante fiorite in vaso nelle nostre serre, sulle alture di Genova Nervi: dalle nostre serre si vede il mare. Ci trovi al Vivaio e nei negozi di Nervi, Albaro e Recco.',
+ 'For three generations we have grown flowering potted plants in our greenhouses on the hills of Genoa Nervi: from our greenhouses you can see the sea. Visit us at the Nursery and at our shops in Nervi, Albaro and Recco.'),
 ('Ordina su WhatsApp', 'Order on WhatsApp'),
 ('>Negozi e orari<', '>Shops and hours<'),
 # ---------- Natale ----------
@@ -112,7 +112,7 @@ T = [
 ('>Prenota per le feste su WhatsApp<', '>Book for the holidays on WhatsApp<'),
 # ---------- Chi siamo ----------
 ('<div class="kicker">Chi siamo</div>', '<div class="kicker">About us</div>'),
-('Tre generazioni a picco sul mare</h2>', 'Three generations above the sea</h2>'),
+('Dalle nostre serre si vede il mare</h2>', 'From our greenhouses you can see the sea</h2>'),
 ('Tutto è cominciato circa ottant\'anni fa con nonno Eugenio Lagomarsino, che coltivava orchidee in un terreno sul mare tra Quinto e Nervi e le portava a vendere al mercato dei fiori.',
  'It all began about eighty years ago with grandfather Eugenio Lagomarsino, who grew orchids on a plot by the sea between Quinto and Nervi and sold them at the flower market.'),
 ('Oggi in Vivaio lavorano suo figlio Antonio, per tutti Tonino, e il nipote Eugenio. La nipote Giulia segue i punti vendita di Nervi, Albaro e Recco.',
