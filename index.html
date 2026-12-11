@@ -968,6 +968,15 @@ footer{position:relative}
 @media (min-width:761px){.natale-grid.tre{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.natale-grid{grid-template-columns:1fr 1fr}}
 .natale .cta{margin-top:20px}
+.feste-box{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--oro);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.feste-tit{font-weight:700}
+.feste-btn{display:flex;flex-wrap:wrap;gap:8px}
+.feste-btn a{text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
+.feste-btn a:hover{border-color:var(--leaf);color:var(--leaf)}
+.feste{margin:14px 20px 0;scroll-margin-top:90px}
+.feste strong{display:block;font-size:14px;color:var(--bloom)}
+.feste .hours{margin:6px 0 0}
+.feste .hours small{display:block;color:var(--muted);font-weight:400;font-size:12px}
 .avviso-feste{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--oro);max-width:60ch;font-weight:500}
 @media (prefers-reduced-motion: reduce){.slitta .saluto,.slitta,.slitta svg,.regali svg,.festone circle{animation:none}.slitta{transform:translateX(55vw)}}
 </style>
@@ -1120,7 +1129,7 @@ footer{position:relative}
     </div>
     <div class="gallery-actions"><button type="button" class="btn btn-line" id="nataleToggle" aria-controls="nataleGrid" aria-expanded="false">Vedi altre foto</button>
     </div>
-    <p class="avviso-feste" id="avvisoFeste" hidden></p>
+    <div class="feste-box" id="avvisoFeste" hidden><span class="feste-tit">Orari delle feste</span><nav class="feste-btn" id="festeBtn" aria-label="Orari delle feste per negozio"></nav></div>
     <div class="cta">
       <a class="btn btn-wa" href="#ordina">Prenota per le feste su WhatsApp</a>
       <a class="btn btn-line" href="#negozi">Negozi e orari</a>
@@ -1701,6 +1710,22 @@ function statoManuale(n){
   }
   return { cls:"closed", txt:"Chiuso" };
 }
+// Orari delle feste di un negozio nei prossimi 45 giorni (giorni consecutivi uguali raggruppati)
+const MESI = ["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
+function festeNegozio(id){
+  const t = oraRoma(), gr = [];
+  for (let i=0;i<45;i++){
+    const d = new Date(t.data+"T12:00:00Z"); d.setUTCDate(d.getUTCDate()+i);
+    const ds = d.toISOString().slice(0,10), sp = specialeOggi(id, ds);
+    if (!sp) continue;
+    const k = JSON.stringify(sp.orari)+sp.nota, ul = gr[gr.length-1];
+    if (ul && ul.k===k && ul.i===i-1){ ul.a=d; ul.i=i; } else gr.push({k, i, da:d, a:d, sp});
+  }
+  const g = d => `${d.getUTCDate()} ${MESI[d.getUTCMonth()]}`;
+  return gr.map(x=>({ quando: x.da.getTime()===x.a.getTime() ? g(x.da) : (x.da.getUTCMonth()===x.a.getUTCMonth() ? `${x.da.getUTCDate()}–${g(x.a)}` : `${g(x.da)} – ${g(x.a)}`),
+    orari: x.sp.orari===null ? x.sp.nota : x.sp.orari.length ? x.sp.orari.map(fmt).join(", ") : "Chiuso", nota: x.sp.orari===null ? "" : x.sp.nota }));
+}
+let apriNegozio = () => {};
 const minToStr = m => `${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`;
 
 const icon = {
@@ -1741,6 +1766,7 @@ function renderStores(){
       </div>
       <div class="store-more" id="dett-${n.id}" hidden>
       <ul class="hours" data-hours="${n.id}">${righe}</ul>
+      ${(()=>{ const f=festeNegozio(n.id); return f.length ? `<div class="feste" id="feste-${n.id}"><strong>Orari delle feste</strong><ul class="hours">${f.map(x=>`<li><span>${x.quando}</span><span>${x.orari}${x.nota?`<small>${x.nota}</small>`:""}</span></li>`).join("")}</ul></div>` : ""; })()}
       <p class="src" data-src="${n.id}">${n.daGoogle?"Orari presi da Google Maps · in caso di dubbio chiamaci":"Orari indicativi · in caso di dubbio chiamaci"}</p>
       ${n.arrivo?`<div class="arrivo"><strong>Come arrivare</strong>${n.arrivo}</div>`:""}
       <div class="map" data-map="${n.id}">
@@ -1762,6 +1788,7 @@ function renderStores(){
     d.hidden = !on; b.setAttribute("aria-expanded", on);
   };
   box.querySelectorAll("[data-toggle]").forEach(b=>b.addEventListener("click",()=>apri(b.dataset.toggle)));
+  apriNegozio = (id, dove) => { apri(id, true); (document.getElementById(dove)||document.getElementById("negozio-"+id)).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth", block:"start"}); };
   const jump = document.getElementById("storeJump");
   jump.innerHTML = CONFIG.negozi.map(n=>`<a href="#negozio-${n.id}" data-jump="${n.id}">${n.nome}</a>`).join("");
   jump.querySelectorAll("[data-jump]").forEach(a=>a.addEventListener("click",e=>{
@@ -2152,7 +2179,11 @@ compToggle.addEventListener("click", ()=>{
   const AVVISI = { natale:"Orari delle feste · 8 dicembre: i negozi sono aperti dalle 8:30 alle 12:30 e dalle 15:30 alle 19:30. 24 dicembre: i negozi fanno orario continuato dalle 8:30 alle 19:30. 25 dicembre: i negozi sono aperti dalle 8:30 alle 12:30. Il Vivaio l'8 dicembre è aperto dalle 9:30 alle 12:00, il 24 segue l'orario normale ed è chiuso il giorno di Natale. Il 26 dicembre (Santo Stefano), il 1° gennaio e il 6 gennaio (Epifania) Vivaio e negozi sono chiusi. Il negozio di Albaro a dicembre è aperto tutti i giorni anche il pomeriggio (15:30–19:30), fa orario continuato dalle 8:30 alle 19:30 anche dal 18 al 23 dicembre ed è chiuso anche il 27.", valentino:"", donna:"", pasqua:"", mamma:"", estate:"", halloween:"", ognissanti:"", frutto:"" };
   const nav=document.getElementById("menuPanel"), link=document.createElement("a");
   if (T === "natale"){
-    if (AVVISI.natale){ const a=document.getElementById("avvisoFeste"); a.textContent=AVVISI.natale; a.hidden=false; }
+    if (AVVISI.natale){ const a=document.getElementById("avvisoFeste"), nb=document.getElementById("festeBtn");
+      const conFeste = CONFIG.negozi.filter(n=>festeNegozio(n.id).length);
+      if (conFeste.length){ nb.innerHTML = conFeste.map(n=>`<a href="#negozio-${n.id}" data-feste="${n.id}">${n.nome}</a>`).join("");
+        nb.querySelectorAll("[data-feste]").forEach(x=>x.addEventListener("click",e=>{ e.preventDefault(); apriNegozio(x.dataset.feste, "feste-"+x.dataset.feste); }));
+        a.hidden=false; } }
     link.href="#natale"; link.textContent="Natale";
   } else if (DATI[T]){
     const d=DATI[T];

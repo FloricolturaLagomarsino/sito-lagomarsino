@@ -484,6 +484,11 @@ T = [
 ('kicker:"8 marzo"', 'kicker:"8 March"'),
 ('"Chiudi il menu"', '"Close the menu"'),
 ('"Apri il menu"', '"Open the menu"'),
+('<span class="feste-tit">Orari delle feste</span>', '<span class="feste-tit">Holiday hours</span>'),
+('aria-label="Orari delle feste per negozio"', 'aria-label="Holiday hours by shop"'),
+('<strong>Orari delle feste</strong>', '<strong>Holiday hours</strong>'),
+('const MESI = ["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];', 'const MESI = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];'),
+('x.sp.orari.map(fmt).join(", ") : "Chiuso", nota:', 'x.sp.orari.map(fmt).join(", ") : "Closed", nota:'),
 ]
 
 # Avviso delle feste (cambia ogni anno): tradotto a parte
